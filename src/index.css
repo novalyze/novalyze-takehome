@@ -1,9 +1,174 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #7b42b3;
-  --color-secondary: #eba6ff;
-  --color-complimentary: #506cff;
-  --color-gray-background-light: #f7fafc;
-  --color-gray-background-dark: #2d3748;
+
+
+@layer base {
+  :root {
+    --color-primary: 123, 66, 179;
+    /* #7b42b3 */
+    --color-secondary: 235, 166, 255;
+    /* #eba6ff */
+    --color-complimentary: 80, 108, 255;
+    /* #506cff */
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply font-sans;
+  }
+
+  body.light-theme {
+    @apply bg-gray-100 text-gray-900;
+  }
+
+  body.dark-theme {
+    @apply bg-[#0f1524] text-white;
+  }
+}
+
+/* Theme-specific styles */
+.light-theme .bg-theme-primary {
+  @apply bg-white;
+}
+
+.dark-theme .bg-theme-primary {
+  @apply bg-[#0f1524];
+}
+
+.light-theme .bg-theme-secondary {
+  @apply bg-gray-50;
+}
+
+.dark-theme .bg-theme-secondary {
+  @apply bg-[#1a2235];
+}
+
+.light-theme .border-theme {
+  @apply border-gray-200;
+}
+
+.dark-theme .border-theme {
+  @apply border-[#1a2235];
+}
+
+.light-theme .text-theme-primary {
+  @apply text-gray-900;
+}
+
+.dark-theme .text-theme-primary {
+  @apply text-white;
+}
+
+.light-theme .text-theme-secondary {
+  @apply text-gray-600;
+}
+
+.dark-theme .text-theme-secondary {
+  @apply text-gray-400;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.light-theme ::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+  @apply bg-[#1a2235];
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+  @apply bg-[#252e40] rounded-full;
+}
+
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#2d3748];
+}
+
+/* Page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Fullscreen styles */
+:fullscreen {
+  background-color: #1a2235;
+}
+
+:-webkit-full-screen {
+  background-color: #1a2235;
+}
+
+:-ms-fullscreen {
+  background-color: #1a2235;
+}
+
+/* Make sure iframe in fullscreen mode has dark background */
+:fullscreen iframe {
+  background-color: #1a2235;
+}
+
+:-webkit-full-screen iframe {
+  background-color: #1a2235;
+}
+
+:-ms-fullscreen iframe {
+  background-color: #1a2235;
+}
+
+.light-theme :fullscreen {
+  background-color: #f9fafb;
+}
+
+.light-theme :-webkit-full-screen {
+  background-color: #f9fafb;
+}
+
+.light-theme :-ms-fullscreen {
+  background-color: #f9fafb;
+}
+
+.light-theme :fullscreen iframe {
+  background-color: #ffffff;
+}
+
+.light-theme :-webkit-full-screen iframe {
+  background-color: #ffffff;
+}
+
+.light-theme :-ms-fullscreen iframe {
+  background-color: #ffffff;
 }
