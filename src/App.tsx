@@ -3,7 +3,7 @@ import AppRouter from "./routes/Router";
 
 const App: React.FC = () => {
   return (
-    <div>
+    <div className="h-[100%]">
       <AppRouter />
     </div>
   );

@@ -1,42 +1,36 @@
 'use client'
 
-import {
-    PopoverGroup
-} from '@headlessui/react'
+import { PopoverGroup } from '@headlessui/react'
 import Logo from '../img/logo.png'
+import { Link } from 'react-router-dom'
 
 export default function Header() {
-
   return (
-    <header className="bg-black">
-      <nav aria-label="Global" className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
-        <div className="flex lg:flex-1">
-          <a href="#" className="-m-1.5 p-1.5">
-            <span className="sr-only">Your Company</span>
-            <img
-              alt="Novalyze logo"
-              src={Logo}
-              className="h-15 w-auto"
-            />
-          </a>
+    <header className="bg-black sticky top-0 z-50">
+      <nav
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8"
+      >
+        <div className="flex flex-1">
+          <Link to="/" className="flex items-center space-x-2">
+            <img src={Logo} alt="Novalyze logo" className="h-10 w-auto" />
+          </Link>
         </div>
-        <PopoverGroup className="hidden lg:flex lg:gap-x-12">
 
-          <a href="/" className="text-sm/6 font-semibold text-secondary">
+        <PopoverGroup className="hidden lg:flex gap-x-10 flex-1 justify-center">
+          <Link to="/" className="text-sm font-semibold text-secondary">
             Home
-          </a>
-          <a href="#" className="text-sm/6 font-semibold text-secondary">
+          </Link>
+          <a href="#" className="text-sm font-semibold text-secondary">
             Marketplace
           </a>
-          <a href="#" className="text-sm/6 font-semibold text-secondary">
+          <a href="#" className="text-sm font-semibold text-secondary">
             Company
           </a>
         </PopoverGroup>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <a href="/login" className="text-sm/6 font-semibold text-secondary">
-            Log in <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
+
+          <Link to="/login" className="text-sm font-semibold text-secondary">
+            Log in <span >&rarr;</span>
+          </Link>
       </nav>
     </header>
   )
