@@ -1,19 +1,26 @@
 import React from "react";
 import Header from '../components/Header';
+import ChatBox from '../components/ChatBox';
+import PDFViewer from '../components/PDFViewer';
 
 const Home: React.FC = () => {
   return (
-    <>
-        <Header />
-        <div className="flex h-screen items-center justify-center bg-gray-background-dark">
-        <div className="max-w-lg rounded-xl bg-white p-8 shadow-md">
-            <h1 className="text-3xl font-bold text-gray-900">Welcome to the Home Page</h1>
-            <p className="mt-4 text-gray-600">
-            This is the main landing page of the app.
-            </p>
+    <div className="min-h-screen bg-gray-background-dark">
+      <Header />
+      <div className="container mx-auto px-4 py-6">
+        <div className="grid grid-cols-12 gap-6 h-[calc(100vh-5rem)]">
+          {/* Chat Section */}
+          <div className="col-span-4 h-full overflow-hidden">
+            <ChatBox />
+          </div>
+          
+          {/* PDF Viewer Section */}
+          <div className="col-span-8 h-full overflow-hidden">
+            <PDFViewer pdfUrl="/src/resources/sample.pdf" />
+          </div>
         </div>
-        </div>
-    </>
+      </div>
+    </div>
   );
 };
 
