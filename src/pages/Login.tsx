@@ -1,6 +1,5 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Header from "../components/Header";
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -14,7 +13,6 @@ const Login: React.FC = () => {
 
   return (
     <>
-      <Header />
       <div className="flex h-screen items-center justify-center" style={{ background: 'linear-gradient(to bottom, rgba(132, 50, 212, 0.1), rgba(132, 50, 212, 0))' }}>
         <div className="max-w-md w-full rounded-xl bg-white p-6 shadow-md">
           <h2 className="text-2xl font-bold text-black text-center mb-8">Log into your account</h2>
@@ -79,6 +77,11 @@ const Login: React.FC = () => {
             Don't have an account?{" "}
             <Link to="/signup" className="text-primary hover:text-primary-dark">
               Sign up
+            </Link>
+          </div>
+          <div className="mt-2 text-center text-sm">
+            <Link to="/forgot-password" className="text-primary hover:text-primary-dark">
+              Forgot Password?
             </Link>
           </div>
         </div>

@@ -1,11 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Header from '../components/Header';
 
 const SignUp: React.FC = () => {
   return (
     <>
-      <Header />
       <div className="flex h-screen items-center justify-center" style={{ background: 'linear-gradient(to bottom, rgba(132, 50, 212, 0.1), rgba(132, 50, 212, 0))' }}>
         <div className="max-w-md w-full rounded-xl bg-white p-6 shadow-md">
           <h2 className="text-2xl font-bold text-black text-center mb-8">Create your account</h2>
@@ -31,7 +29,7 @@ const SignUp: React.FC = () => {
                 placeholder="Confirm your password"
               />
             </div>
-            <button type="submit" className="w-full rounded-md bg-primary p-2 text-white hover:bg-primary-dark mb-4">
+            <button type="submit" className="mt-5 w-full rounded-md bg-primary p-2 text-white hover:bg-primary-dark mb-4">
               Create Account
             </button>
           </form>
