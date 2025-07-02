@@ -26,7 +26,7 @@ const Login: React.FC = () => {
     e.preventDefault();
     const result = await dispatch(loginUser(formData));
     if (loginUser.fulfilled.match(result)) {
-      navigate('/dashboard');
+      navigate('/');
     }
   };
 

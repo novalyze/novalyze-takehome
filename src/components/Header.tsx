@@ -1,7 +1,7 @@
 'use client';
 
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { logout } from '../redux/authSlice';
 import { RootState } from '../redux/store';
 import { useEffect, useRef, useState } from 'react';
@@ -53,16 +53,16 @@ export default function Header() {
     <header className="bg-[#000] text-[var(--color-secondary)]">
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
         <div className="flex lg:flex-1">
-          <a href="/" className="-m-1.5 p-1.5">
+          <Link to="/"  className="-m-1.5 p-1.5">
             <span className="sr-only">Novalyze</span>
             <img src={Logo} alt="Novalyze logo" className="h-10 w-auto" />
-          </a>
+          </Link>
         </div>
 
         <div className="hidden lg:flex lg:gap-x-12">
-          <a href="/" className="text-sm font-semibold text-[var(--color-secondary)]">Home</a>
-          <a href="#" className="text-sm font-semibold text-[var(--color-secondary)]">Marketplace</a>
-          <a href="#" className="text-sm font-semibold text-[var(--color-secondary)]">Company</a>
+          <Link to="/" className="text-sm font-semibold text-[var(--color-secondary)]">Home</Link>
+          <Link to="#" className="text-sm font-semibold text-[var(--color-secondary)]">Marketplace</Link>
+          <Link to="#" className="text-sm font-semibold text-[var(--color-secondary)]">Company</Link>
         </div>
 
         <div className="hidden lg:flex lg:flex-1 lg:justify-end gap-4 items-center relative">
@@ -74,9 +74,9 @@ export default function Header() {
           </button>
 
           {!user?.username ? (
-            <a href="/login" className="text-sm font-semibold text-[var(--color-secondary)]">
+            <Link to="/login" className="text-sm font-semibold text-[var(--color-secondary)]">
               Log in <span aria-hidden="true">&rarr;</span>
-            </a>
+            </Link>
           ) : (
             <div className="flex items-center gap-3 relative" ref={menuRef}>
               <p className="text-sm font-semibold text-[var(--color-secondary)]">
