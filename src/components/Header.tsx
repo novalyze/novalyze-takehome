@@ -1,24 +1,31 @@
-'use client'
+'use client';
 
-import { PopoverGroup } from '@headlessui/react';
-import Logo from '../img/logo.png';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { logout } from '../redux/authSlice';
 import { RootState } from '../redux/store';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Logo from '../img/logo.png';
 
 export default function Header() {
   const user = useSelector((state: RootState) => state.auth.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+
+  const [isDarkMode, setIsDarkMode] = useState(() => {
     return localStorage.getItem('theme') === 'dark';
   });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   const handleLogout = () => {
     dispatch(logout());
     navigate('/');
+  };
+
+  const handleChangePassword = () => {
+    navigate('/change-password');
+    setMenuOpen(false);
   };
 
   const toggleTheme = () => {
@@ -29,56 +36,76 @@ export default function Header() {
   };
 
   useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
   }, [isDarkMode]);
 
   return (
-    <header className={`bg-black text-secondary${isDarkMode ? '-dark' : ''}`}>
-      <nav
-        aria-label="Global"
-        className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
-      >
+    <header className="bg-[#000] text-[var(--color-secondary)]">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
         <div className="flex lg:flex-1">
           <a href="/" className="-m-1.5 p-1.5">
-            <span className="sr-only">Your Company</span>
-            <img alt="Novalyze logo" src={Logo} className="h-10 w-auto" />
+            <span className="sr-only">Novalyze</span>
+            <img src={Logo} alt="Novalyze logo" className="h-10 w-auto" />
           </a>
         </div>
-        <PopoverGroup className="hidden lg:flex lg:gap-x-12">
-          <a href="/" className="text-sm font-semibold text-secondary">
-            Home
-          </a>
-          <a href="#" className="text-sm font-semibold text-secondary">
-            Marketplace
-          </a>
-          <a href="#" className="text-sm font-semibold text-secondary">
-            Company
-          </a>
-        </PopoverGroup>
 
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end gap-4 items-center">
+        <div className="hidden lg:flex lg:gap-x-12">
+          <a href="/" className="text-sm font-semibold text-[var(--color-secondary)]">Home</a>
+          <a href="#" className="text-sm font-semibold text-[var(--color-secondary)]">Marketplace</a>
+          <a href="#" className="text-sm font-semibold text-[var(--color-secondary)]">Company</a>
+        </div>
+
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end gap-4 items-center relative">
           <button
             onClick={toggleTheme}
-            className="text-sm font-semibold text-secondary border px-3 py-1 rounded-md"
+            className="text-sm font-semibold border px-3 py-1 rounded-md text-[var(--color-secondary)]"
           >
             {isDarkMode ? '🌙 Dark' : '☀️ Light'}
           </button>
 
           {!user?.username ? (
-            <a href="/login" className="text-sm font-semibold text-secondary">
+            <a href="/login" className="text-sm font-semibold text-[var(--color-secondary)]">
               Log in <span aria-hidden="true">&rarr;</span>
             </a>
           ) : (
-            <div className="flex items-center gap-3">
-              <p className="text-sm font-semibold text-secondary">
+            <div className="flex items-center gap-3 relative" ref={menuRef}>
+              <p className="text-sm font-semibold text-[var(--color-secondary)]">
                 Welcome, {user.username}!
               </p>
+
               <button
-                className="text-sm font-semibold text-red text-secondary-logout"
-                onClick={handleLogout}
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="text-[var(--color-secondary)] px-2 py-1 text-xl font-bold"
               >
-                Logout
+                &#8942;
               </button>
+
+              {menuOpen && (
+                <div className="absolute right-0 top-full mt-2 w-44 rounded-md bg-white text-gray-700 shadow-lg z-10">
+                  <button
+                    onClick={handleChangePassword}
+                    className="block w-full text-left px-4 py-2 text-sm rounded-t-md hover:bg-gray-100"
+                  >
+                    Change Password
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-sm rounded-b-md text-red-600 hover:bg-gray-100"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

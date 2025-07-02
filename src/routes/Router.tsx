@@ -4,6 +4,7 @@ import Home from "../pages/Home.tsx";
 import Login from "../pages/Login.tsx";
 import Signup from "../pages/Signup.tsx";
 import ForgotPassword from "../pages/ForgotPassword.tsx";
+import ChangePassword from '../pages/ChangePassword.tsx';
 
 const AppRouter: React.FC = () => {
   return (
@@ -11,6 +12,7 @@ const AppRouter: React.FC = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
