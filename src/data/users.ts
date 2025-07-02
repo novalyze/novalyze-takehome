@@ -1,0 +1,22 @@
+export const dummyUsers = [
+  { username: "user01", password: "pass01!", email: "user01@gmail.com" },
+  { username: "user02", password: "pass02!", email: "user02@gmail.com" },
+  { username: "user03", password: "pass03!", email: "user03@gmail.com" },
+  { username: "user04", password: "pass04!", email: "user04@gmail.com" },
+  { username: "user05", password: "pass05!", email: "user05@gmail.com" },
+  { username: "user06", password: "pass06!", email: "user06@gmail.com" },
+  { username: "user07", password: "pass07!", email: "user07@gmail.com" },
+  { username: "user08", password: "pass08!", email: "user08@gmail.com" },
+  { username: "user09", password: "pass09!", email: "user09@gmail.com" },
+  { username: "user10", password: "pass10!", email: "user10@gmail.com" },
+  { username: "user11", password: "pass11!", email: "user11@gmail.com" },
+  { username: "user12", password: "pass12!", email: "user12@gmail.com" },
+  { username: "user13", password: "pass13!", email: "user13@gmail.com" },
+  { username: "user14", password: "pass14!", email: "user14@gmail.com" },
+  { username: "user15", password: "pass15!", email: "user15@gmail.com" },
+  { username: "user16", password: "pass16!", email: "user16@gmail.com" },
+  { username: "user17", password: "pass17!", email: "user17@gmail.com" },
+  { username: "user18", password: "pass18!", email: "user18@gmail.com" },
+  { username: "user19", password: "pass19!", email: "user19@gmail.com" },
+  { username: "user20", password: "pass20!", email: "user20@gmail.com" }
+];
