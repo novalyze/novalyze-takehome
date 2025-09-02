@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
-@theme {
+:root {
   --color-primary: #7b42b3;
   --color-secondary: #eba6ff;
   --color-complimentary: #506cff;
-  --color-gray-background-light: #f7fafc;
+  --color-gray-background-light: #f7f5fa; 
   --color-gray-background-dark: #2d3748;
 }
+
+html, body, #root { height: 100%; }
+body {
+  color: #1a1c1e;
+}
+html.dark body {
+  color: #f5f6f7;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
