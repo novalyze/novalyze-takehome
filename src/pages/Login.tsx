@@ -89,15 +89,15 @@ const Login: React.FC = () => {
             <div className="mt-4 flex justify-between text-sm">
               <button
                 type="button"
-                className="text-primary hover:underline"
-                onClick={() => alert("Change password flow coming soon")}
+                className="text-primary hover:underline cursor-pointer"
+                onClick={() => navigate("/forget-password")}
               >
                 Forgot / Change Password?
               </button>
 
               <button
                 type="button"
-                className="text-primary hover:underline"
+                className="text-primary hover:underline cursor-pointer"
                 onClick={() => navigate("/register")}
               >
                 Create new user
