@@ -1,11 +1,12 @@
-import React from "react";
-import AppRouter from "./routes/Router";
+import React from 'react';
+import AppRouter from './routes/Router';
+import { ThemeProvider } from './context/ThemeContext';
 
 const App: React.FC = () => {
   return (
-    <div>
+    <ThemeProvider>
       <AppRouter />
-    </div>
+    </ThemeProvider>
   );
 };
 
