@@ -3,7 +3,7 @@ import AppRouter from "./routes/Router";
 
 const App: React.FC = () => {
   return (
-    <div>
+    <div className="min-h-screen bg-white transition-colors duration-300">
       <AppRouter />
     </div>
   );
